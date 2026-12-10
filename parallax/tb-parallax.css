@@ -1,0 +1,185 @@
+#tb-parallax {
+  --tbp-ink: #22301f;
+  --tbp-ink-deep: #2e1f18;
+  --tbp-cream: #f8f3e6;
+  --tbp-serif: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "YuMincho", "Yu Mincho", "Noto Serif JP", serif;
+  position: relative;
+  height: 600vh;
+  background: #10160f;
+  font-family: var(--tbp-serif);
+  color: var(--tbp-ink);
+  isolation: isolate;
+}
+#tb-parallax, #tb-parallax *, #tb-parallax *::before, #tb-parallax *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+#tb-parallax .tbp-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+#tb-parallax .tbp-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+#tb-parallax .tbp-scene:first-child { visibility: visible; }
+#tb-parallax .tbp-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 177.78vh);
+  width: max(100%, 177.78dvh);
+  height: max(100%, 56.25vw);
+  transform: translate(-50%, -50%) scale(1.05);
+}
+#tb-parallax .tbp-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+  border: 0;
+}
+#tb-parallax .tbp-z-scene { z-index: 1; }
+#tb-parallax .tbp-cover-title { z-index: 2; }
+#tb-parallax .tbp-z-mid { z-index: 3; }
+#tb-parallax .tbp-z-near { z-index: 4; }
+#tb-parallax .tbp-copy { z-index: 5; }
+
+/* ---------- cover title (Z-sandwich: z-scene の上、z-mid / z-near の下) ---------- */
+#tb-parallax .tbp-cover-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 13%;
+  text-align: center;
+  color: var(--tbp-ink);
+  pointer-events: none;
+}
+#tb-parallax .tbp-cover-title h1 {
+  font-size: clamp(3.5rem, min(9.5vw, 16dvh), 11rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.12;
+}
+#tb-parallax .tbp-cover-title .tbp-subtitle {
+  margin-top: 0.9em;
+  font-size: clamp(1.05rem, min(2.3vw, 4dvh), 1.9rem);
+  letter-spacing: 0.22em;
+}
+
+/* ---------- chapter copy ---------- */
+#tb-parallax .tbp-copy {
+  position: absolute;
+  color: var(--tbp-ink);
+  opacity: 0;
+}
+#tb-parallax .tbp-copy h2 {
+  font-size: clamp(1.7rem, min(3.6vw, 6.4dvh), 3.4rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.55em;
+}
+#tb-parallax .tbp-copy p {
+  font-size: clamp(1rem, min(1.55vw, 2.7dvh), 1.3rem);
+  line-height: 1.95;
+  letter-spacing: 0.04em;
+}
+#tb-parallax .tbp-copy-left { left: 7.5%; top: 9.5%; width: min(36%, 34rem); }
+/* 埋め込み版では left を元の 6% から 8% に寄せている。元の単体サイトでも
+   1440×900 ではフレームの 1.05 倍オーバースキャンによりコピー左端が約19px
+   画面外に出て初字が欠けるため（元のQAキャプチャでも同症状）、部品側で補正した。 */
+#tb-parallax .tbp-copy-wall { left: 8%; top: 43%; width: min(27%, 28rem); }
+#tb-parallax .tbp-copy-wall::before {
+  content: "";
+  position: absolute;
+  inset: -26% -18%;
+  background: radial-gradient(closest-side, rgba(248, 243, 230, 0.88), rgba(248, 243, 230, 0) 100%);
+  z-index: -1;
+}
+#tb-parallax .tbp-copy-right {
+  right: 7%;
+  top: 11%;
+  width: min(36%, 34rem);
+  text-align: left;
+  color: var(--tbp-ink-deep);
+}
+#tb-parallax .tbp-copy-center {
+  left: 50%;
+  transform: translateX(-50%);
+  top: 12%;
+  width: min(40rem, 86vw);
+  text-align: center;
+  color: var(--tbp-cream);
+}
+#tb-parallax .tbp-finale-actions {
+  margin-top: 1.6em;
+  display: flex;
+  gap: 0.7rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#tb-parallax .tbp-chip {
+  display: inline-block;
+  font-family: var(--tbp-serif);
+  font-size: clamp(0.9rem, min(1.35vw, 2.2dvh), 1.08rem);
+  letter-spacing: 0.06em;
+  padding: 0.6em 1.25em;
+  border-radius: 0.35em;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  background: var(--tbp-cream);
+  color: var(--tbp-ink-deep);
+}
+
+/* ---------- about dialog ---------- */
+#tb-parallax dialog.tbp-about {
+  border: none;
+  border-radius: 0.6rem;
+  background: var(--tbp-cream);
+  color: var(--tbp-ink);
+  padding: 2rem 2.2rem;
+  max-width: min(34rem, 88vw);
+  margin: auto;
+}
+#tb-parallax dialog.tbp-about::backdrop { background: rgba(16, 22, 15, 0.55); }
+#tb-parallax dialog.tbp-about h2 {
+  font-size: 1.35rem;
+  margin-bottom: 0.8em;
+  letter-spacing: 0.05em;
+}
+#tb-parallax dialog.tbp-about p {
+  line-height: 1.9;
+  font-size: 1rem;
+  margin-bottom: 1em;
+}
+#tb-parallax dialog.tbp-about form { text-align: right; margin-top: 0.4rem; }
+#tb-parallax dialog.tbp-about .tbp-chip {
+  background: var(--tbp-ink);
+  color: var(--tbp-cream);
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 640px) {
+  #tb-parallax .tbp-copy-left, #tb-parallax .tbp-copy-right { width: 78vw; top: 9%; }
+  #tb-parallax .tbp-copy-wall { width: 74vw; top: 41%; }
+  #tb-parallax .tbp-cover-title h1 { letter-spacing: 0.02em; }
+}
+/* Portrait: frame matches the stage so copy percentages stay on screen;
+   the 16:9 plates center-crop via object-fit: cover. */
+@media (max-aspect-ratio: 3/4) {
+  #tb-parallax .tbp-frame { width: 100%; height: 100%; }
+  #tb-parallax .tbp-copy-left { left: 6vw; }
+  #tb-parallax .tbp-copy-right { right: 6vw; }
+  #tb-parallax .tbp-copy-wall { left: 6vw; }
+}
